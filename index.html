@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Creature Battler: Evolution</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,600;0,700;0,900;1,400&family=Rajdhani:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --c-power: #ef4444;  
+            --c-defense: #10b981; 
+            --c-agility: #3b82f6; 
+            
+            --g-land: linear-gradient(135deg, #3f6212 0%, #713f12 100%);
+            --g-sea: linear-gradient(135deg, #1e40af 0%, #0891b2 100%);
+            --g-air: linear-gradient(135deg, #0ea5e9 0%, #e0f2fe 100%);
+            --g-arctic: linear-gradient(135deg, #94a3b8 0%, #e2e8f0 100%);
+            --g-underground: linear-gradient(135deg, #4c1d95 0%, #312e81 100%);
+            --g-cosmic: linear-gradient(135deg, #000000 0%, #4c1d95 50%, #be185d 100%);
+        }
+
+        body {
+            font-family: 'Exo 2', sans-serif;
+            background-color: #020617;
+            color: #e2e8f0;
+            overflow: hidden; 
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .font-tech { font-family: 'Rajdhani', sans-serif; }
+        
+        .bg-grid-anim {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            animation: gridMove 20s linear infinite;
+        }
+        @keyframes gridMove { from { background-position: 0 0; } to { background-position: 40px 40px; } }
+
+        @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-10px); } }
+        .animate-float { animation: float 3s ease-in-out infinite; }
+
+        @keyframes pulse-glow { 0%, 100% { box-shadow: 0 0 5px currentColor; } 50% { box-shadow: 0 0 20px currentColor; } }
+
+        .hab-land { background: var(--g-land); }
+        .hab-sea { background: var(--g-sea); }
+        .hab-air { background: var(--g-air); }
+        .hab-arctic { background: var(--g-arctic); }
+        .hab-underground { background: var(--g-underground); }
+        .hab-cosmic { background: var(--g-cosmic); }
+
+        .tp-common { background-image: radial-gradient(circle, #fff 2px, transparent 2.5px); background-size: 20px 20px; }
+        .tp-rare { background-image: linear-gradient(45deg, #fff 25%, transparent 25%, transparent 75%, #fff 75%, #fff); background-size: 20px 20px; }
+        .tp-mythic { background-image: repeating-linear-gradient(0deg, transparent, transparent 19px, #ffd700 20px); }
+        .tp-cosmic { background-image: radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 3px); background-size: 50px 50px; animation: twinkle 4s infinite; }
+        @keyframes twinkle { 0%, 100% { opacity: 0.2; } 50% { opacity: 0.5; } }
+
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        @keyframes fade-in-up {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in-up { animation: fade-in-up 0.3s ease-out; }
+
+        @keyframes pulse-subtle {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        .animate-pulse-subtle { animation: pulse-subtle 2s ease-in-out infinite; }
+
+        @keyframes slide-in-left {
+            from { opacity: 0; transform: translateX(-10px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .animate-slide-in-left { animation: slide-in-left 0.3s ease-out; }
+
+        @keyframes slide-in-right {
+            from { opacity: 0; transform: translateX(10px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .animate-slide-in-right { animation: slide-in-right 0.3s ease-out; }
+
+        @keyframes scale-in {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .animate-scale-in { animation: scale-in 0.3s ease-out; }
+
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: rgba(255,255,255,0.05); }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(59,130,246,0.3); border-radius: 3px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: rgba(59,130,246,0.5); }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/"
+  }
+}
+</script>
+</head>
+<body>
+    <div id="root"></div>
+    <script type="module" src="./index.tsx"></script>
+</body>
+</html>
